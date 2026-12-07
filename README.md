@@ -21,6 +21,8 @@ A simple getting-started example to help you understand the basics of the Claude
 ### 🔄 [Hello World V2](./hello-world-v2)
 Examples for the V2 Session API (`unstable_v2_*`): separate `send()`/`stream()` instead of a single `query()` generator, with multi-turn conversation and session persistence patterns.
 
+> **Legacy API:** Agent SDK 0.3.142 removed the V2 Session API. This demo stays pinned to `@anthropic-ai/claude-agent-sdk@^0.1.59`. For new code, use `query()` with streaming input or `options.resume`. See the [V2 reference page](https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview).
+
 ### 🔬 [Research Agent](./research-agent)
 A multi-agent research system that coordinates specialized subagents to research topics and generate comprehensive reports:
 - Breaks research requests into subtopics

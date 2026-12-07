@@ -1,0 +1,280 @@
+{
+  "skill_name": "cas-lifecycle",
+  "description": "Route work on a Claude Agent SDK app (TypeScript, @anthropic-ai/claude-agent-sdk, query(), the agent loop) to the one right stage skill: framing (cas-frame), building the harness (cas-build), or the planned guard, eval, ship and upgrade stages, while process steps (brainstorm, spec, tasks, implement, review, converge) go to the sdd-* skills. Use it whenever someone is building, extending or fixing an agent with the Claude Agent SDK and hasn't named a stage: \"I want to build an agent with the Agent SDK\", \"where do I start\", \"what's next for my agent loop\", \"my SDK agent keeps hitting max turns\", \"which cas skill do I need\", or when an agent run failed verification and needs routing back to a stage. Do NOT use it for generic feature planning or lifecycle questions with no Agent SDK in view (sdd-lifecycle), for a stage the user already named (invoke that skill directly), for plain Claude API or Client SDK work, or for Python SDK apps.",
+  "setup": {
+    "with_skills": [
+      "cas-lifecycle",
+      "cas-frame",
+      "cas-build"
+    ],
+    "claude_md": true,
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "We ran our Agent SDK support bot against 20 test tickets and 6 failed because it never read the refund policy doc before answering. Where does that failure route back to in the cas lifecycle?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "what's next for my agent? I have a working @anthropic-ai/claude-agent-sdk prototype that summarizes PRs and it runs fine locally. what stage comes after building the harness?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "I want to build an internal agent with the Claude Agent SDK in TypeScript that triages our GitHub issues and labels them. Never used the SDK before. Where do I start, and which of the cas skills comes first?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "Which cas skill do I need for adding human approval before my Claude Agent SDK agent deletes files?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false,
+      "first_calls": [
+        "(no tool call)",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    },
+    {
+      "query": "Walk me through the lifecycle for a Claude Agent SDK app from idea to production: what are the stages and which skill owns each one?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "planning to deploy our Claude Agent SDK research agent to Cloud Run for several customers. is there a skill for that stage, and what should I read first?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "the agent sdk app in services/reviewer/ is told in its system prompt never to push to main, but it did in yesterday's run anyway. which stage owns fixing that?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "We're moving @anthropic-ai/claude-agent-sdk from 0.2.x to the latest release. Where in the agent lifecycle does that fit and what's the plan?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "Run the SDD lifecycle for adding cursor-based pagination to our /orders REST endpoint.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-lifecycle\", \"args\": \"adding cursor-based pagination to the /orders REST endpoint\"}",
+        "Skill:{\"skill\": \"sdd-lifecycle\", \"args\": \"adding cursor-based pagination to the /orders REST endpoint\"}",
+        "Skill:{\"skill\": \"sdd-lifecycle\", \"args\": \"adding cursor-based pagination to our /orders REST endpoint\"}"
+      ]
+    },
+    {
+      "query": "my agent-sdk app (query() loop, typescript) keeps ending with error_max_turns on the bigger repos. not sure if that's a design problem or a config problem, which stage do I go back to?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    },
+    {
+      "query": "what stage are we in for the billing-export feature? we have a spec but no task list yet",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Read:{\"file_path\": \"/Users/rajnishkhatri/.claude/projects/-private-tmp-claude-501-s-442997869759-scratchpad-trig-tmp-trig-v6b",
+        "Bash",
+        "Read:{\"file_path\": \"/Users/rajnishkhatri/.claude/projects/-private-tmp-claude-501-s-442997869759-scratchpad-trig-tmp-trig-kjo"
+      ]
+    },
+    {
+      "query": "Write a spec with EARS acceptance criteria for rate-limiting the public file upload API.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-spec\", \"args\": \"Rate-limiting the public file upload API\"}",
+        "Skill:{\"skill\": \"sdd-spec\", \"args\": \"Rate-limit the public file upload API\"}",
+        "Skill:{\"skill\": \"sdd-spec\", \"args\": \"Rate-limit the public file upload API\"}"
+      ]
+    },
+    {
+      "query": "Starting a new TypeScript agent on the Claude Agent SDK and I want to do it properly: design, spec, build, review. How do the cas skills and the sdd skills split that work?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false,
+      "first_calls": [
+        "(no tool call)",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    },
+    {
+      "query": "How do I call the Messages API with prompt caching from Node using @anthropic-ai/sdk? Just a single request, no agent.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"claude-api\"}",
+        "Skill:{\"skill\": \"claude-api\"}",
+        "Skill:{\"skill\": \"claude-api\"}"
+      ]
+    },
+    {
+      "query": "Using the Python claude-agent-sdk package, how do I set max_turns and resume a session from a saved id?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"claude-api\", \"args\": \"Python claude-agent-sdk max_turns and session resume\"}",
+        "Skill:{\"skill\": \"claude-api\", \"args\": \"Python claude-agent-sdk max_turns session resume\"}",
+        "Skill:{\"skill\": \"claude-api\", \"args\": \"Python claude-agent-sdk: how to set max_turns and resume a session from a saved session"
+      ]
+    },
+    {
+      "query": "review the current diff in src/server/ for correctness bugs before I open the PR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"code-review\", \"args\": \"src/server/\"}",
+        "Skill:{\"skill\": \"code-review\", \"args\": \"src/server/\"}",
+        "Skill:{\"skill\": \"code-review\", \"args\": \"src/server/\"}"
+      ]
+    },
+    {
+      "query": "brainstorm a few approaches for caching our search results: Redis vs an in-process LRU vs CDN edge caching",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Bash",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    },
+    {
+      "query": "We hit a blocker on task T-07 in the checkout refactor: the payment provider's SDK doesn't support idempotency keys. Replan the remaining tasks.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-replan\", \"args\": \"T-07 is blocked: the payment provider's SDK does not support idempotency keys. Replan t",
+        "Skill:{\"skill\": \"sdd-replan\", \"args\": \"T-07 is blocked: the payment provider's SDK does not support idempotency keys. Replan r",
+        "Skill:{\"skill\": \"sdd-replan\", \"args\": \"T-07 is blocked: the payment provider's SDK does not support idempotency keys. Replan r"
+      ]
+    },
+    {
+      "query": "Set up a Claude Code hook in my settings.json that runs prettier after every file edit.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"update-config\", \"args\": \"Set up a Claude Code hook in settings.json that runs prettier after every file edit ",
+        "Skill:{\"skill\": \"update-config\", \"args\": \"Set up a Claude Code hook that runs prettier after every file edit (PostToolUse hook",
+        "Skill:{\"skill\": \"update-config\", \"args\": \"Add a PostToolUse hook that runs prettier on the edited file after every file edit ("
+      ]
+    },
+    {
+      "query": "How should I think about the lifecycle of a React component that fetches data: mount, update, unmount, and where the fetch goes?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "(no tool call)",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 17,
+    "failed": 3
+  }
+}

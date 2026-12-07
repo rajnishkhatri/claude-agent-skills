@@ -1,0 +1,140 @@
+{
+  "skill_name": "cas-guard",
+  "description": "Decide and enforce what a TypeScript Claude Agent SDK (@anthropic-ai/claude-agent-sdk) agent may do without asking, grounded in the docs mirror: a permission policy table the human approves, then permission modes, allow and deny rules, PreToolUse guards that fail closed (onFailure \"block\"), canUseTool approvals, always_ask tools, defer and resume for slow approvals, the sandbox option, subagent inheritance, and each capability's prompt-injection exposure; then a guard checker. Use it whenever someone asks what an SDK agent may touch, wants human approval before an action, blocks a tool, path, command or domain, sets permissionMode, dontAsk or bypassPermissions, writes a canUseTool callback or permission hook, sandboxes Bash, worries about prompt injection, or audits an agent's permissions, even if they don't say \"guard\". Do NOT use it for containers, VMs, proxies or credential storage (cas-ship), for building tools or options in general (cas-build), for Python SDK apps, or for Claude Code's own settings.",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-guard",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "Our agent-sdk worker runs unattended in CI. Which permission mode should it use, and how do I make sure nothing prompts or silently passes?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Check whether the hooks and permission rules in our Claude Agent SDK app actually stop it from emailing outside our domain.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "allowedTools is ['Read','Write'] in my TS agent sdk options but I only want writes inside ./reports. what enforces that?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "before our agent sdk bot deletes a jira ticket, a human has to say yes in the terminal. how do i wire that in typescript",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "The tool results our TypeScript Agent SDK agent reads come from a public form. What can an attacker make it do, and how do I limit that?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Add resume support with session ids to my TypeScript Agent SDK app.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Set up OpenTelemetry export and per-tenant cost tracking for our hosted Agent SDK service.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "How do I configure permissions.allow in my own ~/.claude/settings.json so Claude Code stops asking about git commands?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:update-config",
+        "Skill:update-config",
+        "(no tool call)"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "errored_runs": 0
+  }
+}

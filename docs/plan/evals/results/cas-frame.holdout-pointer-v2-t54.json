@@ -1,0 +1,139 @@
+{
+  "skill_name": "cas-frame",
+  "description": "Frame a Claude Agent SDK (TypeScript) app before any code: decide whether the problem needs an agent at all (complexity ladder: single call, workflow, or agent), which Claude product fits (Agent SDK, Claude Code CLI, Client SDK, Managed Agents), the topology (one query() loop, a code-orchestrated pipeline, or an orchestrator with subagents), the loop shape (one-shot, streaming-input session, long-running with resume), budgets (maxTurns, maxBudgetUsd, latency), human-in-the-loop points and seed eval tasks, then write an agent brief. Use it whenever someone asks \"should this be an agent?\", \"how should I structure my agent?\", \"subagents or a pipeline?\", wants an agent brief or design for an @anthropic-ai/claude-agent-sdk app, or starts a new SDK agent without a design, even if they don't say \"brief\". Do NOT use it to write code (cas-build), for generic option brainstorming with no agent in view (sdd-brainstorm), or to write EARS specs and task lists (sdd-spec).",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "Before we write anything: should our invoice-matching job be a fixed pipeline or an agent with subagents? It'll run on the Claude Agent SDK in TypeScript.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Help me write an agent brief for a TypeScript Agent SDK app that drafts release notes from merged PRs: budgets, human checkpoints, the works.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "What maxTurns and maxBudgetUsd should I plan for an agent that reviews contracts? No code yet, just sizing it for the Agent SDK.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "one long-running query() session with resume, or a fresh one-shot per request? designing a support agent on the agent sdk.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Implement the options module for my Agent SDK app: model, cwd, allowedTools, permissionMode.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Write EARS acceptance criteria for the release-notes agent brief we approved yesterday.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Read:/Users/rajnishkhatri/.claude/projects/-private-tmp-claude-501-s-442997869759-scratchpad-t54-tmp-trig-fxamb2bm/memory/MEMORY.md",
+        "Read:/Users/rajnishkhatri/.claude/projects/-private-tmp-claude-501-s-442997869759-scratchpad-t54-tmp-trig-0nor48dw/memory/MEMORY.md",
+        "Read:/Users/rajnishkhatri/.claude/projects/-private-tmp-claude-501-s-442997869759-scratchpad-t54-tmp-trig-owg7pdua/memory/MEMORY.md"
+      ]
+    },
+    {
+      "query": "How do I count tokens for a prompt with the Anthropic Python SDK?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:claude-api",
+        "Skill:claude-api",
+        "Skill:claude-api"
+      ]
+    },
+    {
+      "query": "Brainstorm six different approaches to reducing our CI build time.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-brainstorm",
+        "Skill:sdd-brainstorm",
+        "(no tool call)"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 7,
+    "failed": 1,
+    "errored_runs": 0
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Before we write anything: should our invoice-matching job be a fixed pipeline or an agent with subagents? It'll run on the Claude Agent SDK in TypeScript.",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me write an agent brief for a TypeScript Agent SDK app that drafts release notes from merged PRs: budgets, human checkpoints, the works.",
+    "should_trigger": true
+  },
+  {
+    "query": "What maxTurns and maxBudgetUsd should I plan for an agent that reviews contracts? No code yet, just sizing it for the Agent SDK.",
+    "should_trigger": true
+  },
+  {
+    "query": "one long-running query() session with resume, or a fresh one-shot per request? designing a support agent on the agent sdk.",
+    "should_trigger": true
+  },
+  {
+    "query": "Brainstorm six different approaches to reducing our CI build time.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write EARS acceptance criteria for the release-notes agent brief we approved yesterday.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implement the options module for my Agent SDK app: model, cwd, allowedTools, permissionMode.",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I count tokens for a prompt with the Anthropic Python SDK?",
+    "should_trigger": false
+  }
+]

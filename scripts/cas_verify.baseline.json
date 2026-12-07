@@ -1,0 +1,34 @@
+{
+  "taken": "2026-12-07T02:01:50.492Z",
+  "note": "T-00 baseline for spec N-6. Hashes of demo manifests and lockfiles in the WORKING TREE (not HEAD; the pilots carry uncommitted SDK upgrades). cas_verify.mjs step 4 compares against this.",
+  "baseline_commands": {
+    "python scripts/okf_lint.py": 0,
+    "hello-world/node_modules/.bin/tsc --noEmit -p hello-world": 0,
+    "simple-chatapp/node_modules/.bin/tsc --noEmit -p simple-chatapp": 0
+  },
+  "files": {
+    "ask-user-question-previews/package.json": "6541fda688bf20d994b66c6e9d33f44319bef006d92560a6e9ecb55d97eb4260",
+    "ask-user-question-previews/package-lock.json": "29f31125502543cc7a941a1bb2e5e2f3cb00fa8cc668927eceae90ee3fc53df9",
+    "email-agent/package.json": "e381bccfdced8d8757464f597e50e3fda1c59b6d4341d709bf733f8d1b07102b",
+    "email-agent/package-lock.json": "c4384e69080b6eaca0653c842cdbbe813a6dbc0050192409573dbf5b4d3717e7",
+    "email-agent/bun.lock": "25f265bdafbadcffd0b940caf8014f9cb0844e3771686433fc92efed947a092c",
+    "email-agent/requirements.txt": "c510390118eded52e1474e1d73a2c3985ebe72f06344f8b66d7e3d10c6ed9ef8",
+    "excel-demo/package.json": "fa2f21f67456b99596ab5d8da18d296ee3542a21f3b1dca99f0ea1fb7e29eda8",
+    "excel-demo/agent/requirements.txt": "c4fccbefd0f877062d2e01301056bc32ce9efd00808698b7341939914fff51b4",
+    "excel-demo/release/app/package.json": "155433c74f661cdb17f2545b30e532cfd50a3e1a69c1431770ea650b86f13b63",
+    "hello-world/package.json": "780ec94b6b5b607c0a70d405a0bd530901f16f9721cadac00a725990efd886ed",
+    "hello-world/package-lock.json": "60658cef140c36cb14f8d82441d37a07028a9ed091052e67288fe8750d13f61f",
+    "hello-world-v2/package.json": "71f504daab60b8a46c14f7de80358c0407414f5dc04089a086a83beca94dcb25",
+    "research-agent/pyproject.toml": "e30e363689716e52f34356e308fcbb6e0c452a4df172dd43266ba12b481cbf24",
+    "resume-generator/package.json": "42c1d1760a33b1a1fb535093ab847e024cb4c7f2d69e40524d59b9b169926f7a",
+    "simple-chatapp/package.json": "d3f5657cddaa475e1cfe35a2415ecf2e1fc67b029ec76a96a19a548798b25350",
+    "simple-chatapp/package-lock.json": "62649fc7f02a34a446228198f03b9bbe36517dc72bddbac3932c5a7f0c1a7440"
+  },
+  "nested_note": "2026-12-07: step 4 now hashes nested manifests too (T-52). Added excel-demo/agent/requirements.txt and excel-demo/release/app/package.json, after git status and git diff --stat HEAD showed both tracked and unchanged from HEAD. Every other entry is unchanged from the T-00 baseline.",
+  "pilotTrees": {
+    "hello-world": "8c455ccb990583a1537d580aef4271fc56ecf4a51bc4d004402cf8df42c509ec",
+    "simple-chatapp": "6cad446e4e05df5a7ac3ac677ba83cb8235e517cf1297a544198a4c2c28609d8"
+  },
+  "pilotTreesTaken": "2026-12-07T12:02:15.515Z",
+  "pilotTreesNote": "BD-12 (SA-9): tree hash of each pilot app (node_modules excluded, empty directories included, symlinks by target). cas_verify.mjs step 7 compares against this; re-record with --record-pilots after an intended edit to a pilot."
+}

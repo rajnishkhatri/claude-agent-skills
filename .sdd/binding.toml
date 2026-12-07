@@ -1,0 +1,23 @@
+# SDD workspace-binding — Claude Agent SDK demos repo
+#
+# Agent-neutral: resolved from repo-root `.sdd/binding.toml` by both
+# Claude Code (`.claude/skills/sdd-*`) and Cursor (`.cursor/skills/sdd-*`).
+# Schema: <skills>/sdd-*/binding.schema.md (or docs/skills/sdd-skills-bundle/)
+
+[binding]
+constitution       = "README.md"          # only root rules-of-record (local-dev demos, not prod); per-demo CLAUDE.md exist but are not repo-wide
+check_gate         = "<none>"             # no root lint+format+typecheck+test command (demos are independent packages)
+test_gate          = "<none>"             # no repo-wide architecture/invariant suite
+spec_home          = "docs/plan/"         # adopt SDD home for specs (+ template when added)
+plan_home          = "docs/plan/"         # plans / task lists alongside specs
+adr_home           = "docs/architecture/" # decision-record (ADR) home
+adr_template       = "docs/architecture/0000-template.md"
+decision_log       = "docs/architecture/log.md"
+adr_waiver_token   = "<none>"             # no missing-ADR merge ratchet
+test_waiver_token  = "<none>"             # no test-weakening ratchet
+breadth_read_tool  = "Explore agent (Claude Code Agent tool or Cursor explore subagent); else rg + Glob"
+methodology_source = "<none>"             # rely on the installed sdd-* skill bodies (no local runbook)
+gate_catalog       = "<none>"             # no G-series / review-checklist catalog
+
+# No workspace-specific illustrations — omit concrete instances.
+# [examples]

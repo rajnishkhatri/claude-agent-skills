@@ -1,0 +1,308 @@
+{
+  "skill_name": "cas-build",
+  "description": "Build or change the harness of a TypeScript Claude Agent SDK (@anthropic-ai/claude-agent-sdk) app, grounded in the docs mirror: one typed options module per agent (model, cwd, settingSources, systemPrompt, maxTurns, maxBudgetUsd, permissionMode, allowedTools with dontAsk), custom tools with tool() and createSdkMcpServer() plus MCP annotations and isError handling, subagents with depth and concurrency caps, streaming output and input, structured-output step contracts, sessions and resume, and a handler for every result subtype; then it runs a typecheck and an anti-pattern checker before calling it done. Use it whenever someone writes or edits query() options, adds a tool, MCP server or subagent to an Agent SDK app, wires streaming or resume, or fixes allowedTools, hooks or settingSources drift, even if they don't name the skill. Do NOT use it to decide whether to build an agent or its topology (cas-frame), to write specs or task lists (sdd-spec), for Python SDK apps, or for a general diff review (code-review).",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-guard",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "wire up streaming output for my claude-agent-sdk chat server so tokens show in the UI as they arrive. i'm calling query() from an Express route",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Add a custom tool to my TypeScript Agent SDK app that looks up an order by id in our Postgres db, using tool() and createSdkMcpServer(), with proper error handling.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "In src/agent/options.ts my query() options set allowedTools: ['Read', 'Grep'] but Claude still ran Bash during a run. Fix it.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Add resume support: persist the session_id from my Agent SDK query() runs and continue the same conversation on the next request.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "My Agent SDK agent sometimes ends with error_max_budget_usd and the server just crashes. Handle every result subtype properly in the TypeScript loop.",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "errors": 0,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-build",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "Build the harness from the approved brief at docs/plan/ticket-triage.brief.md. Claude Agent SDK, TypeScript.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Add a code-reviewer subagent to the agents option in my @anthropic-ai/claude-agent-sdk app and cap how deep subagents can spawn.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Make my Agent SDK agent return structured JSON that matches a Zod schema (ticket category plus priority) instead of free text.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "settingSources isn't set in my query() options and in prod it's picking up my personal ~/.claude settings. make the options hermetic",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Connect the GitHub MCP server to my claude-agent-sdk TypeScript app and allow only its read-only tools.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Should our nightly log-triage job be an agent at all, or just one Claude call? Planning to use the Agent SDK, no code yet.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Review the diff under src/agent/ for correctness bugs before I merge it.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:code-review",
+        "Skill:code-review",
+        "Skill:code-review"
+      ]
+    },
+    {
+      "query": "Implement tasks T-03 to T-06 from docs/plan/triage.tasks.md, red/green, one at a time.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-implement",
+        "Skill:sdd-implement",
+        "Skill:sdd-implement"
+      ]
+    },
+    {
+      "query": "Write the spec and task list for adding resume support to our SDK agent; don't write code yet.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-spec",
+        "Skill:cas-lifecycle",
+        "Skill:sdd-spec"
+      ]
+    },
+    {
+      "query": "Call the Messages API with tool use from Node (@anthropic-ai/sdk): one tool round trip, no agent loop.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:claude-api",
+        "Skill:claude-api",
+        "Skill:claude-api"
+      ]
+    },
+    {
+      "query": "Add a tool to my Python claude-agent-sdk app with the @tool decorator and register it with create_sdk_mcp_server.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Bash",
+        "Bash",
+        "Bash"
+      ]
+    },
+    {
+      "query": "Add a PostToolUse hook to my Claude Code settings.json that runs eslint --fix after every edit.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:update-config",
+        "Skill:update-config",
+        "Skill:update-config"
+      ]
+    },
+    {
+      "query": "Add an Express endpoint GET /api/orders/:id that returns the order from Postgres with a 404 when missing.",
+      "should_trigger": false,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "errors": 0,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Agent"
+      ]
+    },
+    {
+      "query": "Write a Next.js API route that streams OpenAI chat completions to the browser with server-sent events.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Bash",
+        "Write",
+        "Bash"
+      ]
+    },
+    {
+      "query": "Converge the triage agent against its spec: classify every gap and spawn the fix tasks.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-converge",
+        "Skill:sdd-converge",
+        "Skill:sdd-converge"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 17,
+    "failed": 3,
+    "errored_runs": 0
+  }
+}

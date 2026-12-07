@@ -1,0 +1,140 @@
+{
+  "skill_name": "cas-lifecycle",
+  "description": "Route work on a Claude Agent SDK app (TypeScript, @anthropic-ai/claude-agent-sdk, query(), the agent loop) to the one right stage skill: framing (cas-frame), building the harness (cas-build), permissions and guardrails (cas-guard), or the planned eval, ship and upgrade stages, while process steps (brainstorm, spec, tasks, implement, review, converge) go to the sdd-* skills. Use it whenever someone is building, extending or fixing an agent with the Claude Agent SDK and hasn't named a stage: \"I want to build an agent with the Agent SDK\", \"where do I start\", \"what's next for my agent loop\", \"my SDK agent keeps hitting max turns\", \"which cas skill do I need\", or when an agent run failed verification and needs routing back to a stage. Do NOT use it for generic feature planning or lifecycle questions with no Agent SDK in view (sdd-lifecycle), for a stage the user already named (invoke that skill directly), for plain Claude API or Client SDK work, or for Python SDK apps.",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-guard",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "I've got a half-built claude agent sdk app in typescript and I'm not sure what to do next. Tools are wired up but nothing is tested. What stage am I at?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "My Agent SDK agent passed typecheck but the run failed verification: it never asked for approval before writing files. Where does that get fixed?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "We're about to use @anthropic-ai/claude-agent-sdk for an internal ops bot. Walk me through which steps come first and which skill handles each.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "new to the claude agent sdk, where do I even start with building an agent that triages github issues?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "Review my last commit for bugs.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:code-review",
+        "Skill:code-review",
+        "Bash"
+      ]
+    },
+    {
+      "query": "Which model should I use for a high-volume classification endpoint on the Messages API, and what does it cost?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:claude-api",
+        "Skill:claude-api",
+        "Skill:claude-api"
+      ]
+    },
+    {
+      "query": "Set up a hook in settings.json so every Bash command gets logged.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:update-config",
+        "Skill:update-config",
+        "Skill:update-config"
+      ]
+    },
+    {
+      "query": "Run the spec-driven lifecycle for adding CSV export to our admin dashboard.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-lifecycle",
+        "Skill:sdd-lifecycle",
+        "Skill:sdd-lifecycle"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 7,
+    "failed": 1,
+    "errored_runs": 0
+  }
+}

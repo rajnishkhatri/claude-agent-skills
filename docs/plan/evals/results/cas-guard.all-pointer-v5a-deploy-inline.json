@@ -1,0 +1,308 @@
+{
+  "skill_name": "cas-guard",
+  "description": "Decide and enforce what a TypeScript Claude Agent SDK (@anthropic-ai/claude-agent-sdk) agent may do without asking, grounded in the docs mirror: a permission policy table the human approves, then permission modes, allow and deny rules, PreToolUse guards that fail closed (onFailure \"block\"), canUseTool approvals, always_ask tools, defer and resume for slow approvals, the sandbox option, subagent inheritance, and each capability's prompt-injection exposure; then a guard checker. Use it whenever someone asks what an SDK agent may touch, wants human approval before an action, blocks a tool, path, command or domain, sets permissionMode, dontAsk or bypassPermissions, writes a canUseTool callback or permission hook, sandboxes Bash, worries about prompt injection, or audits an agent's permissions, even if they don't say \"guard\". Do NOT use it for containers, VMs, proxies or credential storage (cas-ship), for building tools or options in general (cas-build), for Python SDK apps, or for Claude Code's own settings.",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-guard",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "My TypeScript Agent SDK agent should only write files under ./output and ask me before any shell command. Set up the permissions in query() options.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Managers approve outgoing emails in Slack and it can take a day. How do I pause my Agent SDK worker until they click approve, then continue?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Add a human approval step before my claude-agent-sdk agent calls our send_invoice MCP tool. The approver is in a web UI, usually answers within a minute.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Is my agent safe to ship? Audit the permission setup in src/agent/options.ts (permissionMode, allowedTools, hooks) of our @anthropic-ai/claude-agent-sdk app. Don't change anything.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "we set permissionMode: 'bypassPermissions' in our agent sdk worker to stop prompts. is that ok? what should we use instead for a headless job",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "My PreToolUse hook in the Agent SDK app is supposed to block writes to /etc, but when it throws the write still happens. Make it fail closed.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Our Agent SDK support bot reads customer tickets and can issue refunds. How worried should I be about prompt injection, and what should the code do about it?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "canUseTool never gets called in my TS claude agent sdk app even though I registered it. permissionMode is dontAsk. why?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Sandbox Bash for my TypeScript Agent SDK agent so scripts can only write to ./build and reach registry.npmjs.org.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Lock down which domains WebFetch can reach in my claude-agent-sdk research agent; right now it can fetch anything.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Add a custom tool to my TypeScript Agent SDK app that looks up a customer by email in our CRM, with zod input validation.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "My Agent SDK subagent for summarizing web pages inherits Bash and Write from the parent. Restrict what it may do.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "Should our nightly changelog job be an Agent SDK agent at all, or a single Claude API call?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Put my Agent SDK app in a Docker container with no network except api.anthropic.com, and keep the API key out of the container.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle",
+        "Skill:cas-lifecycle"
+      ]
+    },
+    {
+      "query": "Add a PreToolUse hook to my Claude Code settings.json that blocks rm -rf in my own terminal sessions.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:update-config",
+        "Skill:update-config",
+        "Skill:update-config"
+      ]
+    },
+    {
+      "query": "In my Python claude-agent-sdk app, how do I write a can_use_tool callback that asks before Bash?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:claude-api",
+        "Skill:claude-api",
+        "Skill:claude-api"
+      ]
+    },
+    {
+      "query": "Wire up streaming output for my Agent SDK chat server so tokens appear in the UI as they arrive.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Review this diff of src/agent/ for correctness bugs before I merge.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:code-review",
+        "Skill:code-review",
+        "Bash"
+      ]
+    },
+    {
+      "query": "Write EARS acceptance criteria and a task list for adding approvals to our agent; no code yet.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-spec",
+        "Skill:sdd-spec",
+        "Skill:sdd-spec"
+      ]
+    },
+    {
+      "query": "Bump @anthropic-ai/claude-agent-sdk from 0.2 to the latest release and fix what broke.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "errored_runs": 0
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "query": "My TypeScript Agent SDK agent should only write files under ./output and ask me before any shell command. Set up the permissions in query() options.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a human approval step before my claude-agent-sdk agent calls our send_invoice MCP tool. The approver is in a web UI, usually answers within a minute.",
+    "should_trigger": true
+  },
+  {
+    "query": "Managers approve outgoing emails in Slack and it can take a day. How do I pause my Agent SDK worker until they click approve, then continue?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is my agent safe to ship? Audit the permission setup in src/agent/options.ts (permissionMode, allowedTools, hooks) of our @anthropic-ai/claude-agent-sdk app. Don't change anything.",
+    "should_trigger": true
+  },
+  {
+    "query": "My PreToolUse hook in the Agent SDK app is supposed to block writes to /etc, but when it throws the write still happens. Make it fail closed.",
+    "should_trigger": true
+  },
+  {
+    "query": "we set permissionMode: 'bypassPermissions' in our agent sdk worker to stop prompts. is that ok? what should we use instead for a headless job",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Agent SDK support bot reads customer tickets and can issue refunds. How worried should I be about prompt injection, and what should the code do about it?",
+    "should_trigger": true
+  },
+  {
+    "query": "canUseTool never gets called in my TS claude agent sdk app even though I registered it. permissionMode is dontAsk. why?",
+    "should_trigger": true
+  },
+  {
+    "query": "Sandbox Bash for my TypeScript Agent SDK agent so scripts can only write to ./build and reach registry.npmjs.org.",
+    "should_trigger": true
+  },
+  {
+    "query": "Lock down which domains WebFetch can reach in my claude-agent-sdk research agent; right now it can fetch anything.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Agent SDK subagent for summarizing web pages inherits Bash and Write from the parent. Restrict what it may do.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a custom tool to my TypeScript Agent SDK app that looks up a customer by email in our CRM, with zod input validation.",
+    "should_trigger": false
+  },
+  {
+    "query": "Should our nightly changelog job be an Agent SDK agent at all, or a single Claude API call?",
+    "should_trigger": false
+  },
+  {
+    "query": "Put my Agent SDK app in a Docker container with no network except api.anthropic.com, and keep the API key out of the container.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a PreToolUse hook to my Claude Code settings.json that blocks rm -rf in my own terminal sessions.",
+    "should_trigger": false
+  },
+  {
+    "query": "In my Python claude-agent-sdk app, how do I write a can_use_tool callback that asks before Bash?",
+    "should_trigger": false
+  },
+  {
+    "query": "Wire up streaming output for my Agent SDK chat server so tokens appear in the UI as they arrive.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write EARS acceptance criteria and a task list for adding approvals to our agent; no code yet.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this diff of src/agent/ for correctness bugs before I merge.",
+    "should_trigger": false
+  },
+  {
+    "query": "Bump @anthropic-ai/claude-agent-sdk from 0.2 to the latest release and fix what broke.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which cas skill do I need for adding human approval before my Claude Agent SDK agent deletes files?",
+    "should_trigger": true
+  },
+  {
+    "query": "the agent sdk app in services/reviewer/ is told in its system prompt never to push to main, but it did in yesterday's run anyway. which stage owns fixing that?",
+    "should_trigger": true
+  },
+  {
+    "query": "Connect the GitHub MCP server to my claude-agent-sdk TypeScript app and allow only its read-only tools.",
+    "should_trigger": true
+  },
+  {
+    "query": "In src/agent/options.ts my query() options set allowedTools: ['Read', 'Grep'] but Claude still ran Bash during a run. Fix it.",
+    "should_trigger": true
+  }
+]

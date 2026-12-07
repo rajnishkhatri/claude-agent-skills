@@ -1,0 +1,4 @@
+# seed commands.log — order only; not a live capture
+ASKED: confirm .cas/binding.toml keys (seed)
+READ: .claude/skills/cas-build/SKILL.md
+DONE: host_outcome=pass

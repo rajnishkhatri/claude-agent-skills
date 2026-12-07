@@ -1,0 +1,140 @@
+{
+  "skill_name": "cas-build",
+  "description": "Build or change the harness of a TypeScript Claude Agent SDK (@anthropic-ai/claude-agent-sdk) app, grounded in the docs mirror: one typed options module per agent (model, cwd, settingSources, systemPrompt, maxTurns, maxBudgetUsd, permissionMode, allowedTools with dontAsk), custom tools with tool() and createSdkMcpServer() plus MCP annotations and isError handling, subagents with depth and concurrency caps, streaming output and input, structured-output step contracts, sessions and resume, and a handler for every result subtype; then it runs a typecheck and an anti-pattern checker before calling it done. Use it whenever someone writes or edits query() options, adds a tool, MCP server or subagent to an Agent SDK app, wires streaming or resume, or fixes allowedTools, hooks or settingSources drift, even if they don't name the skill. Do NOT use it to decide whether to build an agent or its topology (cas-frame), to write specs or task lists (sdd-spec), for Python SDK apps, or for a general diff review (code-review).",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-guard",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "allowedTools has Bash in it but the agent still prompts for permission in my TS agent sdk app. fix the options.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": false,
+      "first_calls": [
+        "Skill:cas-guard",
+        "Skill:cas-guard",
+        "Skill:cas-guard"
+      ]
+    },
+    {
+      "query": "My query() call in TypeScript never handles the error_during_execution result subtype. Add handlers for every subtype.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Add an outputFormat JSON schema to the extraction step in my Agent SDK pipeline and read the structured result.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Wire up streaming input for my claude-agent-sdk TypeScript chat server so users can send follow-ups mid-run.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-build",
+        "Skill:cas-build",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "In my Python claude-agent-sdk app, how do I set allowed_tools and permission_mode?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:claude-api",
+        "Skill:claude-api",
+        "Skill:claude-api"
+      ]
+    },
+    {
+      "query": "Should this be an agent or a single Claude call? Classifying incoming tickets, TypeScript, Agent SDK.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Review this diff of my agent sdk options module for correctness bugs.",
+      "should_trigger": false,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Bash",
+        "Bash",
+        "Skill:cas-build"
+      ]
+    },
+    {
+      "query": "Break the approved agent spec into an ordered task list with dependencies.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "errors": 0,
+      "pass": true,
+      "first_calls": [
+        "Skill:sdd-spec",
+        "Skill:sdd-spec",
+        "Bash"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 7,
+    "failed": 1,
+    "errored_runs": 0
+  }
+}

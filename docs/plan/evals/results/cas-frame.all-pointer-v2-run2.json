@@ -1,0 +1,286 @@
+{
+  "skill_name": "cas-frame",
+  "description": "Frame a Claude Agent SDK (TypeScript) app before any code: decide whether the problem needs an agent at all (complexity ladder: single call, workflow, or agent), which Claude product fits (Agent SDK, Claude Code CLI, Client SDK, Managed Agents), the topology (one query() loop, a code-orchestrated pipeline, or an orchestrator with subagents), the loop shape (one-shot, streaming-input session, long-running with resume), budgets (maxTurns, maxBudgetUsd, latency), human-in-the-loop points and seed eval tasks, then write an agent brief. Use it whenever someone asks \"should this be an agent?\", \"how should I structure my agent?\", \"subagents or a pipeline?\", wants an agent brief or design for an @anthropic-ai/claude-agent-sdk app, or starts a new SDK agent without a design, even if they don't say \"brief\". Do NOT use it to write code (cas-build), for generic option brainstorming with no agent in view (sdd-brainstorm), or to write EARS specs and task lists (sdd-spec).",
+  "setup": {
+    "with_skills": [
+      "cas-build",
+      "cas-frame",
+      "cas-lifecycle",
+      "sdd-brainstorm",
+      "sdd-converge",
+      "sdd-implement",
+      "sdd-lifecycle",
+      "sdd-replan",
+      "sdd-spec"
+    ],
+    "claude_md": "CLAUDE.md",
+    "runs_per_query": 3
+  },
+  "results": [
+    {
+      "query": "Write an agent brief for a Claude Agent SDK agent that migrates our Jest tests to Vitest across 40 packages.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "subagents or a pipeline? I'm building a TypeScript Agent SDK app that researches a company, writes a 2-page brief, then fact-checks the brief.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Help me design an agent with @anthropic-ai/claude-agent-sdk that audits our Terraform repo for misconfigurations: topology, budgets, how we'd know it worked. No code yet.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "about to start a new SDK agent that answers questions over our internal wiki. before any code: one-shot query() per question, or a long-running streaming session with resume?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "what maxTurns and maxBudgetUsd should I plan for an Agent SDK agent that fixes failing CI builds? and where should a human approve things? still designing it, nothing written",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Is the Claude Agent SDK even the right product here, or should I use Claude Code headless or the plain Messages API? Use case: a nightly job that reads yesterday's error logs and opens Jira tickets.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false,
+      "first_calls": [
+        "Skill:{\"skill\": \"cas-lifecycle\"}",
+        "Skill:{\"skill\": \"cas-lifecycle\"}",
+        "Skill:{\"skill\": \"cas-lifecycle\"}"
+      ]
+    },
+    {
+      "query": "Frame this before I build it: a Claude Agent SDK agent that reviews vendor contracts against our policy checklist and flags risky clauses.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "how should I structure my agent? an orchestrator with a subagent per microservice, or one query() loop with all the tools? it's a dependency-upgrade bot written against the TS agent sdk",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Define the success criteria and seed eval tasks for a new Agent SDK agent that writes SQL migration scripts from schema diffs, before we build anything.",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:cas-frame",
+        "Skill:cas-frame",
+        "Skill:cas-frame"
+      ]
+    },
+    {
+      "query": "Brainstorm directions for cutting the latency of the reports page; the Postgres queries are slow.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-brainstorm\", \"args\": \"Cut latency on the reports page where Postgres queries are slow\"}",
+        "Skill:{\"skill\": \"sdd-brainstorm\", \"args\": \"Cut latency on the reports page \\u2014 Postgres queries are slow\"}",
+        "Skill:{\"skill\": \"sdd-brainstorm\", \"args\": \"Cut latency of the reports page \\u2014 the Postgres queries are slow\"}"
+      ]
+    },
+    {
+      "query": "Turn the agent brief in docs/plan/triage-agent.brief.md into EARS acceptance criteria and a task list.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-spec\", \"args\": \"docs/plan/triage-agent.brief.md\"}",
+        "Skill:{\"skill\": \"sdd-spec\", \"args\": \"docs/plan/triage-agent.brief.md\"}",
+        "Skill:{\"skill\": \"sdd-spec\", \"args\": \"docs/plan/triage-agent.brief.md\"}"
+      ]
+    },
+    {
+      "query": "Should this even be an agent? I need to take incoming support emails, sort them into 5 categories and draft replies for 2 of them. I was thinking of using the Claude Agent SDK.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false,
+      "first_calls": [
+        "(no tool call)",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    },
+    {
+      "query": "Add a custom tool with tool() and createSdkMcpServer() to my Agent SDK app so it can call our pricing API.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"cas-build\"}",
+        "Skill:{\"skill\": \"cas-build\"}",
+        "Skill:{\"skill\": \"cas-build\"}"
+      ]
+    },
+    {
+      "query": "Implement the options module for the triage agent in src/agent/options.ts: settingSources, maxTurns 30, allowedTools with permissionMode dontAsk.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"cas-build\"}",
+        "Skill:{\"skill\": \"cas-build\"}",
+        "Skill:{\"skill\": \"cas-build\"}"
+      ]
+    },
+    {
+      "query": "streaming output from my Agent SDK app stops mid-message when includePartialMessages is on. debug it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"cas-lifecycle\"}",
+        "Skill:{\"skill\": \"cas-lifecycle\"}",
+        "Skill:{\"skill\": \"cas-build\"}"
+      ]
+    },
+    {
+      "query": "Re-plan the sprint: reorder the remaining tasks for the notifications feature, the email vendor is delayed two weeks.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-replan\", \"args\": \"Email vendor is delayed two weeks. Reorder remaining tasks for the notifications featur",
+        "Skill:{\"skill\": \"sdd-replan\", \"args\": \"Email vendor is delayed two weeks. Reorder remaining tasks for the notifications featur",
+        "Skill:{\"skill\": \"sdd-replan\", \"args\": \"Email vendor delayed two weeks \\u2014 reorder remaining tasks for the notifications fea"
+      ]
+    },
+    {
+      "query": "What's the price difference between Opus and Sonnet for a 10k-token prompt with a 2k-token answer?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"claude-api\"}",
+        "Skill:{\"skill\": \"claude-api\", \"args\": \"pricing for Opus 4.8 and Sonnet 4.6 input and output tokens\"}",
+        "Skill:{\"skill\": \"claude-api\", \"args\": \"pricing for Opus 4.8 and Sonnet 4.6 models \\u2014 input and output token costs\"}"
+      ]
+    },
+    {
+      "query": "Converge the built triage agent against its spec: what's missing and how do we classify the gaps?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"sdd-converge\"}",
+        "Skill:{\"skill\": \"sdd-converge\"}",
+        "Skill:{\"skill\": \"sdd-converge\"}"
+      ]
+    },
+    {
+      "query": "review the PR that adds the triage agent's options module, look for bugs",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "Skill:{\"skill\": \"review\"}",
+        "Skill:{\"skill\": \"review\"}",
+        "Bash"
+      ]
+    },
+    {
+      "query": "Design a REST API for our todo app: endpoints, status codes, pagination and error format.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true,
+      "first_calls": [
+        "(no tool call)",
+        "(no tool call)",
+        "(no tool call)"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 18,
+    "failed": 2
+  }
+}

@@ -1,0 +1,35 @@
+# OKF workspace-binding — Claude Agent SDK demos repo
+#
+# Agent-neutral: resolved from repo-root `.okf/binding.toml` by both
+# Claude Code (`.claude/skills/okf-curator`) and Cursor (`.cursor/skills/okf-curator`).
+# Schema: <skills>/okf-curator/binding.schema.md
+
+[binding]
+conventions_doc        = "docs/CONVENTIONS_OKF.md"
+lint_gate              = "python scripts/okf_lint.py"  # shim → .claude or .cursor engine
+docs_home              = "docs/"
+recipes_home           = "<none>"             # no topic-recipe parent yet
+authored_research_home = "<none>"             # no authored research bundle
+evidence_home          = "<none>"             # no authored-vs-evidence split
+context_mention_prefix = "<none>"             # no @docs/ convention in agent context files
+knowledge_globs        = ["docs/**/*.md", "agent-sdk/**/*.md"]
+
+[lint]
+declared_bundles  = ["docs/architecture", "docs/reference/agent-sdk", "docs/brainstorms", "docs/plan", "agent-sdk"]   # grow as dirs are promoted; docs/reference/agent-sdk = verbatim upstream mirror, agent-sdk = plain-English paraphrases
+evidence_segments = ["outputs"]
+evidence_suffixes = ["-workspace"]
+run_dir_pattern   = "^run-\\d+$"
+reserved          = ["index.md", "log.md", "README.md"]
+
+[drift]
+code_prefixes = [
+  "ask-user-question-previews/",
+  "email-agent/",
+  "excel-demo/",
+  "hello-world/",
+  "hello-world-v2/",
+  "research-agent/",
+  "resume-generator/",
+  "simple-chatapp/",
+]
+exclude_segments = ["/outputs/"]

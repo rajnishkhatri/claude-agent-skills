@@ -59,10 +59,14 @@ export class AIClient {
                   const customScriptsPath = path.join(process.cwd(), 'agent', 'custom_scripts');
 
                   if (!filePath.startsWith(customScriptsPath)) {
+                    // Deny only this call; the reason goes back to Claude so it can
+                    // retry at the right path. (`continue: false` would stop the agent.)
                     return {
-                      decision: 'block',
-                      stopReason: `Script files (.js and .ts) must be written to the custom_scripts directory. Please use the path: ${customScriptsPath}/${path.basename(filePath)}`,
-                      continue: false
+                      hookSpecificOutput: {
+                        hookEventName: 'PreToolUse',
+                        permissionDecision: 'deny',
+                        permissionDecisionReason: `Script files (.js and .ts) must be written to the custom_scripts directory. Please use the path: ${customScriptsPath}/${path.basename(filePath)}`,
+                      },
                     };
                   }
                 }

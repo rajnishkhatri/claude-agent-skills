@@ -1,0 +1,15 @@
+# cas-* workspace binding for this repo (first in the resolution order).
+# Values match docs/skills/cas-skills-bundle/_cas/binding.reference.toml.
+# Approved by the user at the T-21/T-28 human gate on 2026-12-07.
+#
+# Schema: docs/skills/cas-skills-bundle/_cas/binding.schema.md.
+
+[binding]
+sdk_docs_mirror     = "docs/reference/agent-sdk"
+sdk_docs_index_url  = "https://code.claude.com/docs/llms.txt"
+mirror_max_age_days = "30"
+app_roots           = ["ask-user-question-previews", "email-agent", "excel-demo", "hello-world", "hello-world-v2", "resume-generator", "simple-chatapp"]
+typecheck_cmd       = "{app}/node_modules/.bin/tsc --noEmit -p {app}"
+pilot_apps          = ["hello-world", "simple-chatapp"]
+brief_home          = "docs/plan/"
+sdd_skills          = ".claude/skills"

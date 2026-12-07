@@ -1,0 +1,16 @@
+# cas-* workspace binding: REFERENCE values for the bundle's home workspace
+# (the Claude Agent SDK demos repo). Second in the resolution order, after
+# `.cas/binding.toml`. Other workspaces should not copy these values; copy
+# binding.template.toml and run the first-run flow instead.
+#
+# Schema: binding.schema.md.
+
+[binding]
+sdk_docs_mirror     = "docs/reference/agent-sdk"
+sdk_docs_index_url  = "https://code.claude.com/docs/llms.txt"
+mirror_max_age_days = "30"
+app_roots           = ["ask-user-question-previews", "email-agent", "excel-demo", "hello-world", "hello-world-v2", "resume-generator", "simple-chatapp"]
+typecheck_cmd       = "{app}/node_modules/.bin/tsc --noEmit -p {app}"
+pilot_apps          = ["hello-world", "simple-chatapp"]
+brief_home          = "docs/plan/"
+sdd_skills          = ".claude/skills"

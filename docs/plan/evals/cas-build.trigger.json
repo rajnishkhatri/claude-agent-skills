@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Add a custom tool to my TypeScript Agent SDK app that looks up an order by id in our Postgres db, using tool() and createSdkMcpServer(), with proper error handling.",
+    "should_trigger": true
+  },
+  {
+    "query": "My custom Agent SDK tool throws when the CRM API returns a 500 and the whole run dies. Make the tool report the failure as an error result Claude can recover from instead.",
+    "should_trigger": true
+  },
+  {
+    "query": "wire up streaming output for my claude-agent-sdk chat server so tokens show in the UI as they arrive. i'm calling query() from an Express route",
+    "should_trigger": true
+  },
+  {
+    "query": "Add resume support: persist the session_id from my Agent SDK query() runs and continue the same conversation on the next request.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Agent SDK agent sometimes ends with error_max_budget_usd and the server just crashes. Handle every result subtype properly in the TypeScript loop.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a code-reviewer subagent to the agents option in my @anthropic-ai/claude-agent-sdk app and cap how deep subagents can spawn.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build the harness from the approved brief at docs/plan/ticket-triage.brief.md. Claude Agent SDK, TypeScript.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make my Agent SDK agent return structured JSON that matches a Zod schema (ticket category plus priority) instead of free text.",
+    "should_trigger": true
+  },
+  {
+    "query": "settingSources isn't set in my query() options and in prod it's picking up my personal ~/.claude settings. make the options hermetic",
+    "should_trigger": true
+  },
+  {
+    "query": "Put model, maxTurns, maxBudgetUsd and a real systemPrompt into one typed options module for my TypeScript Agent SDK worker; right now they're scattered across three query() calls.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should our nightly log-triage job be an agent at all, or just one Claude call? Planning to use the Agent SDK, no code yet.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review the diff under src/agent/ for correctness bugs before I merge it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the spec and task list for adding resume support to our SDK agent; don't write code yet.",
+    "should_trigger": false
+  },
+  {
+    "query": "Implement tasks T-03 to T-06 from docs/plan/triage.tasks.md, red/green, one at a time.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a tool to my Python claude-agent-sdk app with the @tool decorator and register it with create_sdk_mcp_server.",
+    "should_trigger": false
+  },
+  {
+    "query": "Call the Messages API with tool use from Node (@anthropic-ai/sdk): one tool round trip, no agent loop.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a PostToolUse hook to my Claude Code settings.json that runs eslint --fix after every edit.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Next.js API route that streams OpenAI chat completions to the browser with server-sent events.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add an Express endpoint GET /api/orders/:id that returns the order from Postgres with a 404 when missing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Converge the triage agent against its spec: classify every gap and spawn the fix tasks.",
+    "should_trigger": false
+  }
+]

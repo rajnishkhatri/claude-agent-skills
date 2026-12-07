@@ -1,0 +1,34 @@
+[
+  {
+    "query": "Wire up streaming input for my claude-agent-sdk TypeScript chat server so users can send follow-ups mid-run.",
+    "should_trigger": true
+  },
+  {
+    "query": "My query() call in TypeScript never handles the error_during_execution result subtype. Add handlers for every subtype.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add an outputFormat JSON schema to the extraction step in my Agent SDK pipeline and read the structured result.",
+    "should_trigger": true
+  },
+  {
+    "query": "allowedTools has Bash in it but the agent still prompts for permission in my TS agent sdk app. fix the options.",
+    "should_trigger": true
+  },
+  {
+    "query": "In my Python claude-agent-sdk app, how do I set allowed_tools and permission_mode?",
+    "should_trigger": false
+  },
+  {
+    "query": "Should this be an agent or a single Claude call? Classifying incoming tickets, TypeScript, Agent SDK.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this diff of my agent sdk options module for correctness bugs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Break the approved agent spec into an ordered task list with dependencies.",
+    "should_trigger": false
+  }
+]

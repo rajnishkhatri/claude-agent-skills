@@ -1,0 +1,69 @@
+# confirmed 2026-12-07
+# eval-* workspace binding — Claude Agent SDK demos repo
+#
+# Agent-neutral: resolved from repo-root `.eval/binding.toml` by both
+# Claude Code (`.claude/skills/eval-*`) and Cursor (`.cursor/skills/eval-*`).
+# Schema: .claude/skills/eval-lifecycle/binding.schema.md
+# (or docs/skills/eval-skills-bundle/)
+#
+# IMPORTANT: pin.* and trace.* paths are the agreed run-folder contract.
+# No finished folders under eval/traces/run-* yet — re-open 2–3 real runs
+# and re-confirm those keys if the on-disk shape differs.
+
+[binding]
+methodology_source = "/Users/rajnishkhatri/Documents/Evalpipeline/evalbook/eval-handbook.md"
+agent_under_test   = "Coding agent using cas-* skills (TypeScript Claude Agent SDK apps in this repo)"
+agent_shape        = ["tools"]
+trace_source       = "eval/traces/run-*"
+trace_export       = "<none>"
+agent_runner       = "<none>"
+runner_cost        = "<none>"
+agent_repo         = "."
+prompt_files = [
+  ".claude/skills/cas-lifecycle/SKILL.md",
+  ".claude/skills/cas-frame/SKILL.md",
+  ".claude/skills/cas-build/SKILL.md",
+  "CLAUDE.md",
+]
+version_files = [
+  ".claude/skills/cas-lifecycle/**",
+  ".claude/skills/cas-frame/**",
+  ".claude/skills/cas-build/**",
+  "CLAUDE.md",
+  ".cas/binding.toml",
+]
+authored_home      = "eval"
+evidence_home      = "eval/evidence"
+evidence_in_git    = true
+labelers           = ["human:rajnish"]
+adr_home           = "docs/architecture/"
+breadth_read_tool  = "Explore agent (Claude Code Agent tool or Cursor explore subagent); else rg + Glob"
+judge_model        = "<none>"
+judge_runner       = "<none>"
+judge_cost         = "<none>"
+embedding_model    = "<none>"
+ci_gate            = "<none>"
+monitor_surface    = "<none>"
+
+[pin]
+agent     = "claude-code"
+model     = "claude-opus-4-5"
+version   = "<none>"
+agent_at  = "run-meta.json:provenance.agent"
+model_at  = "run-meta.json:provenance.model"
+commit_at = "run-meta.json:provenance.commit"
+dirty_at  = "run-meta.json:provenance.dirty"
+
+[trace]
+query_at      = "run-meta.json:query"
+finished_when = "finished.json"
+tags_at       = []
+exclude       = []
+
+# No fixed stage chain yet — omit [chain] until traces show one.
+
+[host_terms]
+"pass"    = "skill-creator / cas trigger-eval outcome (host word, not a reader label)"
+"fail"    = "skill-creator / cas trigger-eval outcome (host word, not a reader label)"
+"trigger" = "whether cas-* was the first Skill call in a skill-creator run"
+"test"    = "a skill-creator prompt case, not an eval failure-list row"

@@ -68,7 +68,7 @@ export class AgentSession {
       prompt: this.queue as any,
       options: {
         maxTurns: 100,
-        model: "opus",
+        model: "sonnet",
         allowedTools: [
           "Bash",
           "Read",

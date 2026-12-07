@@ -1,0 +1,22 @@
+[
+  {"query": "Should this even be an agent? I need to take incoming support emails, sort them into 5 categories and draft replies for 2 of them. I was thinking of using the Claude Agent SDK.", "should_trigger": true},
+  {"query": "Help me design an agent with @anthropic-ai/claude-agent-sdk that audits our Terraform repo for misconfigurations: topology, budgets, how we'd know it worked. No code yet.", "should_trigger": true},
+  {"query": "subagents or a pipeline? I'm building a TypeScript Agent SDK app that researches a company, writes a 2-page brief, then fact-checks the brief.", "should_trigger": true},
+  {"query": "Write an agent brief for a Claude Agent SDK agent that migrates our Jest tests to Vitest across 40 packages.", "should_trigger": true},
+  {"query": "about to start a new SDK agent that answers questions over our internal wiki. before any code: one-shot query() per question, or a long-running streaming session with resume?", "should_trigger": true},
+  {"query": "what maxTurns and maxBudgetUsd should I plan for an Agent SDK agent that fixes failing CI builds? and where should a human approve things? still designing it, nothing written", "should_trigger": true},
+  {"query": "Is the Claude Agent SDK even the right product here, or should I use Claude Code headless or the plain Messages API? Use case: a nightly job that reads yesterday's error logs and opens Jira tickets.", "should_trigger": true},
+  {"query": "Frame this before I build it: a Claude Agent SDK agent that reviews vendor contracts against our policy checklist and flags risky clauses.", "should_trigger": true},
+  {"query": "how should I structure my agent? an orchestrator with a subagent per microservice, or one query() loop with all the tools? it's a dependency-upgrade bot written against the TS agent sdk", "should_trigger": true},
+  {"query": "Define the success criteria and seed eval tasks for a new Agent SDK agent that writes SQL migration scripts from schema diffs, before we build anything.", "should_trigger": true},
+  {"query": "Brainstorm directions for cutting the latency of the reports page; the Postgres queries are slow.", "should_trigger": false},
+  {"query": "Turn the agent brief in docs/plan/triage-agent.brief.md into EARS acceptance criteria and a task list.", "should_trigger": false},
+  {"query": "Implement the options module for the triage agent in src/agent/options.ts: settingSources, maxTurns 30, allowedTools with permissionMode dontAsk.", "should_trigger": false},
+  {"query": "Add a custom tool with tool() and createSdkMcpServer() to my Agent SDK app so it can call our pricing API.", "should_trigger": false},
+  {"query": "Design a REST API for our todo app: endpoints, status codes, pagination and error format.", "should_trigger": false},
+  {"query": "streaming output from my Agent SDK app stops mid-message when includePartialMessages is on. debug it", "should_trigger": false},
+  {"query": "Re-plan the sprint: reorder the remaining tasks for the notifications feature, the email vendor is delayed two weeks.", "should_trigger": false},
+  {"query": "What's the price difference between Opus and Sonnet for a 10k-token prompt with a 2k-token answer?", "should_trigger": false},
+  {"query": "Converge the built triage agent against its spec: what's missing and how do we classify the gaps?", "should_trigger": false},
+  {"query": "review the PR that adds the triage agent's options module, look for bugs", "should_trigger": false}
+]

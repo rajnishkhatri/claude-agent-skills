@@ -1,0 +1,34 @@
+[
+  {
+    "query": "I've got a half-built claude agent sdk app in typescript and I'm not sure what to do next. Tools are wired up but nothing is tested. What stage am I at?",
+    "should_trigger": true
+  },
+  {
+    "query": "We're about to use @anthropic-ai/claude-agent-sdk for an internal ops bot. Walk me through which steps come first and which skill handles each.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Agent SDK agent passed typecheck but the run failed verification: it never asked for approval before writing files. Where does that get fixed?",
+    "should_trigger": true
+  },
+  {
+    "query": "new to the claude agent sdk, where do I even start with building an agent that triages github issues?",
+    "should_trigger": true
+  },
+  {
+    "query": "Run the spec-driven lifecycle for adding CSV export to our admin dashboard.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which model should I use for a high-volume classification endpoint on the Messages API, and what does it cost?",
+    "should_trigger": false
+  },
+  {
+    "query": "Review my last commit for bugs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a hook in settings.json so every Bash command gets logged.",
+    "should_trigger": false
+  }
+]

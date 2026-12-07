@@ -1,0 +1,10 @@
+[binding]
+lint_gate       = "python3 .cursor/skills/okf-curator/scripts/okf_lint.py --binding .eval/okf-binding.toml --root ."
+docs_home       = "eval/"
+evidence_home   = "eval/evidence/"
+knowledge_globs = ["eval/*.md"]
+
+[lint]
+declared_bundles  = ["eval"]
+evidence_segments = ["evidence", "traces"]
+reserved          = ["index.md", "log.md", "README.md"]

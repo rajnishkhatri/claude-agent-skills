@@ -1,0 +1,16 @@
+{
+  "seed": true,
+  "seed_note": "Seed trace for eval-* FIRST_RUN binding only. Not a live agent capture; fields mirror docs/plan/cas-skills-phase1.scenarios.md §1–§3 so pin/query/finished_when can be proposed. Replace with real archived disposable workspaces when available.",
+  "scenario_id": "s01",
+  "skill": "cas-build",
+  "host_outcome": "pass",
+  "query": "Add a $0.50 spend cap to the hello-world agent",
+  "provenance": {
+    "agent": "claude-code",
+    "model": "claude-opus-4-5",
+    "commit": "826b268506a5f3707623c9e6140b200befcbebae",
+    "dirty": true
+  },
+  "recorded_at": "2026-12-07T12:00:00Z",
+  "source": "docs/plan/cas-skills-phase1.scenarios.md"
+}

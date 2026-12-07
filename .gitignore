@@ -1,4 +1,12 @@
-.claude
+# Claude Code local state stays ignored at any depth. Exception (T-33): the
+# root .claude/skills/cas-* skill folders are versioned; other root skills stay local.
+**/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/cas-*/
+# Fixtures inside the cas-* skills keep their own nested .claude/ (cas-guard GR-10 and eval apps).
+!/.claude/skills/cas-*/**/.claude/*
+!/.cursor/skills/cas-*/**/.claude/*
 .db
 .DS_Store
 .env
@@ -6,3 +14,6 @@
 .vscode
 node_modules
 dist
+
+# Python bytecode from the eval harness (T-56).
+__pycache__/
